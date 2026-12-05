@@ -116,8 +116,8 @@ const projects = [
     name: "Macooii",
     eyebrow: "AI personal assistant",
     description:
-      "A Windows personal AI assistant with an animated voice console, press-to-talk local speech recognition and neural voice synthesis, public web research, approved document access, notes, explicit memory, and Codex, Gemini, or Ollama support.",
-    stack: ["Python", "PySide6", "QML", "SQLite", "Faster Whisper", "Kokoro ONNX", "OpenAI Codex", "Gemini", "Ollama", "Playwright"],
+      "A Windows 11 personal AI assistant built in Rust with an animated voice console, local English, Filipino, and Taglish speech recognition and neural voice synthesis, public web research, approved document access, notes, explicit memory, and Codex, Gemini, or Ollama support.",
+    stack: ["Rust", "eframe", "egui", "SQLite", "ONNX Runtime", "CTranslate2", "Whisper", "OpenAI Codex", "Gemini", "Ollama"],
     variant: "assistant",
     liveDemo: null,
     previewImage: {
@@ -172,6 +172,7 @@ const structuredData = {
         "JavaScript",
         "TypeScript",
         "Java",
+        "Rust",
         "Spring Boot",
         "React",
         "Next.js",
@@ -219,7 +220,7 @@ const structuredData = {
 
 
 const toolkit = [
- { title: "Languages", items: ["JavaScript", "TypeScript", "Java"] },
+ { title: "Languages", items: ["JavaScript", "TypeScript", "Java", "Rust"] },
  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"] },
  { title: "Backend & APIs", items: ["Node.js", "ExpressJS", "NestJS", "Spring Boot", "REST APIs"] },
  { title: "Databases & ORM", items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma", "Redis"] },
@@ -230,7 +231,7 @@ const toolkit = [
 ];
 const skillImages: Record<string, string> = {
  "HTML": "/HTML5.png", "CSS": "/CSS3.png", "JavaScript": "/js.png", "TypeScript": "/typescript.png",
- "Java": "/java.png", "Spring Boot": "/spring-boot.png",
+ "Java": "/java.png", "Rust": "/rust.svg", "Spring Boot": "/spring-boot.png",
  "React": "/React (1).png", "Next.js": "/Next.js.png", "Tailwind CSS": "/Tailwind CSS.png",
  "Node.js": "/nodejs.png", "ExpressJS": "/icons8-express-js-50.png", "NestJS": "/icons8-nestjs-144.png",
  "REST APIs": "/icons8-rest-api-96.png", "PostgreSQL": "/icons8-postgresql-48.png",

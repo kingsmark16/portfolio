@@ -214,6 +214,7 @@ html { scroll-padding-top: var(--intro-header-height); }
 }
 .about-toolkit .skill-list img, .about-toolkit .skill-list svg { width: 22px; height: 22px; flex-shrink: 0; object-fit: contain; }
 .about-toolkit .skill-list svg { color: var(--mint); }
+.about-toolkit .skill-list img[src="/rust.svg"],
 .about-toolkit .skill-list img[src="/icons8-express-js-50.png"],
 .about-toolkit .skill-list img[src="/Vercel.png"],
 .about-toolkit .skill-list img[src="/Render.svg"],

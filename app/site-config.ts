@@ -18,7 +18,7 @@ export const siteConfig = {
   email: "mrkconcina@gmail.com",
   telephone: "+639694451271",
   resumeUrl: "/Mark_Angel_Concina_Full_Stack_Developer_Resume.pdf",
-  lastModified: "2026-11-03",
+  lastModified: "2026-12-05",
   keywords: [
     "Mark Angel Concina",
     "full stack developer Philippines",
@@ -26,6 +26,7 @@ export const siteConfig = {
     "Next.js developer",
     "TypeScript developer",
     "Java developer",
+    "Rust developer",
     "Spring Boot developer",
     "Claude AI",
     "Google Antigravity",
