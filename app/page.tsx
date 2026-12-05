@@ -117,7 +117,7 @@ const projects = [
     eyebrow: "AI personal assistant",
     description:
       "A Windows 11 personal AI assistant built in Rust with an animated voice console, local English, Filipino, and Taglish speech recognition and neural voice synthesis, public web research, approved document access, notes, explicit memory, and Codex, Gemini, or Ollama support.",
-    stack: ["Rust", "eframe", "egui", "SQLite", "ONNX Runtime", "CTranslate2", "Whisper", "OpenAI Codex", "Gemini", "Ollama"],
+    stack: ["Rust", "SQLite", "Whisper", "OpenAI Codex", "Gemini", "Ollama"],
     variant: "assistant",
     liveDemo: null,
     previewImage: {
