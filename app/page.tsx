@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BrainCircuit, CloudUpload, Database, MonitorSmartphone, Server, ShieldCheck, ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Target, Trophy, UserRound, Users, Zap } from "lucide-react";
+import { BrainCircuit, CloudUpload, Database, MonitorSmartphone, Server, ShieldCheck, ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Scale, Target, Trophy, UserRound, Users, Zap } from "lucide-react";
 import { siteConfig } from "./site-config";
 import PortfolioNavigation from "./components/PortfolioNavigation";
 import GitHubActivity from "./components/GitHubActivity";
@@ -252,7 +252,7 @@ const qualities = [
  {icon:UserRound,title:"Problem Solver",text:"I enjoy breaking down problems and finding simple, effective solutions."},
  {icon:BookOpen,title:"Continuous Learner",text:"Always exploring new technologies and improving my skills."},
  {icon:Target,title:"Goal Oriented",text:"Focused on building a successful career in software development."},
- {icon:Users,title:"Team Player",text:"I value collaboration and believe great things are built together."}
+ {icon:Users,title:"Team Player",text:"I work with teammates through clear communication, shared goals, and constructive feedback."}
 ];
 export default function Home() {
  return <>
@@ -309,12 +309,58 @@ export default function Home() {
  </div>
 </section>
 <GitHubActivity/>
-<section className="section experience" id="experience" aria-labelledby="experience-title"><div className="container"><div className="section-heading"><div><p className="eyebrow">Experience & Achievements</p><h2 id="experience-title">Milestones Along the Way</h2></div><p className="section-note">Small steps. Real progress.</p></div><div className="experience-grid">{[
- {icon:Building2,title:"Full Stack Intern",label:"San Jose LGU · Feb–May 2026",text:"Built a municipal website, admin dashboard, real-time chat, and citizen reporting."},
- {icon:GraduationCap,title:"Capstone Project",label:"BSIT · Partido State University",text:"Developed ParsuWISE, a unified platform for learning, collaboration, and certificates."},
- {icon:Trophy,title:"Academic & Competition",label:"Recognition & achievements",text:"Two-time Dean’s Lister and 1st place at Gamefest 2025."},
- {icon:Users,title:"Team Collaboration",label:"Projects & development",text:"Building with others through clear communication, shared goals, and constructive feedback."}
- ].map(({icon:Icon,title,label,text})=><article className="experience-card" key={title}><span className="icon-circle"><Icon aria-hidden="true"/></span><div><h3>{title}</h3><small>{label}</small><p>{text}</p></div></article>)}</div></div></section>
+<section className="section experience" id="experience" aria-labelledby="experience-title">
+ <div className="container">
+  <div className="section-heading"><h2 id="experience-title">Experience</h2></div>
+  <div className="career-layout">
+    <article className="career-role career-current">
+      <Scale className="career-watermark" aria-hidden="true"/>
+      <p className="career-date"><time dateTime="2026-12">December 2026</time> – Present</p>
+      <div className="career-identity">
+        <p className="career-employer">Salenga Law Firm</p>
+        <h3>Rust<br/>Programmer/<wbr/>Developer</h3>
+      </div>
+    </article>
+    <article className="career-role">
+      <Building2 className="career-watermark" aria-hidden="true"/>
+      <p className="career-date"><time dateTime="2026-02">February</time> – <time dateTime="2026-05">May 2026</time></p>
+      <div className="career-identity">
+        <p className="career-employer">Local Government Unit of San Jose</p>
+        <h3>Full Stack Developer Intern</h3>
+      </div>
+    </article>
+  </div>
+ </div>
+</section>
+<section className="section experience achievements" id="achievements" aria-labelledby="achievements-title">
+ <div className="container">
+  <div className="section-heading"><h2 id="achievements-title">Achievements</h2></div>
+  <article className="hackathon-feature" id="hackathons" aria-labelledby="faithtech-title">
+    <div className="hackathon-story">
+      <p className="eyebrow">Hackathons</p>
+      <h3 id="faithtech-title">FaithTech Metro Manila Hackathon</h3>
+      <time dateTime="2026-11-30">November 30, 2026</time>
+      <p>Our team won the <strong>Most Redemptive</strong> award for FaithConneX, our entry in the Church Connectivity &amp; Collaboration challenge. We built a prototype to help churches find nearby congregations on a map and share requests for volunteers or resources.</p>
+      <p>In our demo, a church in Marikina needed a keyboard player for a youth fellowship. Another church saw the request in a shared feed and offered to help. The organizer could then review the offer and find the responding church’s contact details to coordinate directly.</p>
+      <a className="button button-outline" href="https://github.com/kingsmark16/FaithConneX">View FaithConneX on GitHub <ExternalLink aria-hidden="true"/></a>
+    </div>
+    <div className="hackathon-certificates">
+      {[
+        { file: "Mark Angel Concina - Most Redemptive.jpg", label: "Most Redemptive award" },
+        { file: "Mark Angel Concina - Participation.jpg", label: "Certificate of participation" },
+      ].map(({ file, label }) => (
+        <a key={file} href={`/${file}`} aria-label={`View full-size ${label} for Mark Angel Concina`}>
+          <Image src={`/${file}`} width={5000} height={3536} alt={`${label} presented to Mark Angel Concina at FaithTech Metro Manila`}/>
+          <span>{label} <ExternalLink aria-hidden="true"/></span>
+        </a>
+      ))}
+    </div>
+  </article>
+  <ul className="recognition-list">
+    <li><Trophy aria-hidden="true"/><span><strong>Gamefest 2025</strong>First place</span></li>
+    <li><GraduationCap aria-hidden="true"/><span><strong>Dean’s List</strong>Recognized twice</span></li>
+  </ul>
+ </div></section>
 
 <section className="section contact" id="contact" aria-labelledby="contact-title">
  <div className="container contact-inner">

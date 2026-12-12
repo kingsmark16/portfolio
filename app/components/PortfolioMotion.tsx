@@ -86,15 +86,14 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
       });
 
       // Independent timelines let stacked mobile milestones reveal on arrival.
-      select(".experience-card").forEach((element: HTMLElement) => {
+      select(".career-role").forEach((element: HTMLElement) => {
         if (restoring || element.getBoundingClientRect().top < window.innerHeight) return;
         const timeline = gsap.timeline({
           defaults: { ease: "power3.out", clearProps: "transform,opacity" },
           scrollTrigger: { trigger: element, start: "top 92%", toggleActions: "play none none none" },
         });
         timeline.from(element, { opacity: 0.2, y: distance, duration: 0.65 })
-          .from(element.querySelector(".icon-circle"), { scale: 0.65, rotation: -20, duration: 0.55, ease: "back.out(1.5)" }, 0.12)
-          .from(element.querySelectorAll("h3, small, p"), { opacity: 0, y: 10, stagger: 0.09, duration: 0.5 }, 0.2);
+          .from(element.querySelectorAll(".career-date, .career-identity"), { opacity: 0, y: 10, stagger: 0.09, duration: 0.5 }, 0.2);
         entrances.push({ element, animation: timeline });
       });
 

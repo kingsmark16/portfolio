@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-const sections = ["home","about","projects","github","experience","contact"];
+const sections = ["home","about","projects","github","experience","achievements","contact"];
 export default function PortfolioNavigation() {
  const [active,setActive] = useState("home");
  const pendingTarget = useRef<string | null>(null);
