@@ -43,8 +43,6 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
           .from(select(".hero-actions .button"), { opacity: 0, y: 14, stagger: 0.1 }, "welcome+=0.4")
           .from(select(".hero-fact"), { opacity: 0, y: 12, stagger: 0.09 }, "welcome+=0.55")
           .from(select(".portrait"), { opacity: 0, y: distance, scale: 0.96, duration: 1 }, "welcome+=0.1")
-          .from(select(".portrait-glow"), { opacity: 0, scale: 0.75, duration: 1 }, "welcome+=0.15")
-          .from(select(".orb"), { opacity: 0, stagger: 0.08, duration: 1, clearProps: "opacity" }, "welcome+=0.15")
 
           .from(select(".developer-card, .stats-card"), { opacity: 0, y: distance, rotation: compact ? 0 : 3, stagger: 0.15 }, "welcome+=0.65");
         // React Strict Mode may tear down setup before playback begins.
@@ -74,7 +72,7 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
 
       // Keep completed triggers registered until matchMedia cleanup. Removing once
       // triggers during initial refresh can mutate GSAP's list on restored scroll.
-      select(".about-copy, .section-heading, .quality-card, .toolkit-group, .project-card, .github-stat, .github-calendar-card, .github-highlights > article, .contact-copy, .contact-tile, .contact-social-block").forEach((element: HTMLElement) => {
+      select(".about-copy, .section-heading, .quality-card, .project-card, .github-stat, .github-calendar-card, .github-highlights > article, .contact-copy, .contact-tile, .contact-social-block").forEach((element: HTMLElement) => {
         // Already painted or restored content must never disappear during hydration.
         if (restoring || element.getBoundingClientRect().top < window.innerHeight) return;
         const animation = gsap.from(element, {
@@ -97,12 +95,6 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
         entrances.push({ element, animation: timeline });
       });
 
-      // Parallax never changes the portrait's responsive centering transform.
-      gsap.to(select(".orb"), {
-        y: (index) => (index % 2 ? -1 : 1) * (compact ? 18 : 65),
-        rotation: compact ? 8 : 25, ease: "none",
-        scrollTrigger: { trigger: root.querySelector(".hero"), start: "top top", end: "bottom top", scrub: 0.7, invalidateOnRefresh: true },
-      });
       gsap.fromTo(select(".scroll-progress span"), { scaleX: 0 }, {
         scaleX: 1, ease: "none",
         scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.2 },

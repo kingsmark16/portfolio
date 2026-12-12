@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { BrainCircuit, CloudUpload, Database, MonitorSmartphone, Server, ShieldCheck, ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Scale, Target, Trophy, UserRound, Users, Zap } from "lucide-react";
+import TechKeyboard from "./components/TechKeyboard";
+import AsciiPortrait from "./components/AsciiPortrait";
+import { ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Scale, Target, Trophy, UserRound, Users, Zap } from "lucide-react";
 import { siteConfig } from "./site-config";
 import PortfolioNavigation from "./components/PortfolioNavigation";
 import GitHubActivity from "./components/GitHubActivity";
@@ -219,35 +221,6 @@ const structuredData = {
 
 
 
-const toolkit = [
- { title: "Languages", items: ["JavaScript", "TypeScript", "Java", "Rust"] },
- { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"] },
- { title: "Backend & APIs", items: ["Node.js", "ExpressJS", "NestJS", "Spring Boot", "REST APIs"] },
- { title: "Databases & ORM", items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma", "Redis"] },
- { title: "Deployment & Delivery", items: ["Docker", "Azure", "Render", "Vercel", "GitHub Actions", "Nginx", "Git"] },
- { title: "Authentication", items: ["Clerk", "Better Auth"] },
- { title: "AI Tools", items: ["Claude", "Google Antigravity", "GitHub Copilot", "OpenAI Codex"] },
- { title: "Currently Learning", items: ["Testing", "DevOps", "Cloud"] },
-];
-const skillImages: Record<string, string> = {
- "HTML": "/HTML5.png", "CSS": "/CSS3.png", "JavaScript": "/js.png", "TypeScript": "/typescript.png",
- "Java": "/java.png", "Rust": "/rust.svg", "Spring Boot": "/spring-boot.png",
- "React": "/React (1).png", "Next.js": "/Next.js.png", "Tailwind CSS": "/Tailwind CSS.png",
- "Node.js": "/nodejs.png", "ExpressJS": "/icons8-express-js-50.png", "NestJS": "/icons8-nestjs-144.png",
- "REST APIs": "/icons8-rest-api-96.png", "PostgreSQL": "/icons8-postgresql-48.png",
- "MySQL": "/icons8-mysql-logo-48.png", "MongoDB": "/MongoDB.png", "Prisma": "/icons8-prisma-orm-100.png",
- "Docker": "/Docker.png", "Azure": "/Azure.png", "Vercel": "/Vercel.png", "GitHub Actions": "/GitHub Actions.png",
- "Redis": "/redis.png", "Render": "/Render.svg", "Nginx": "/Nginx.svg", "Git": "/Git.png",
- "Clerk": "/Clerk.svg", "Better Auth": "/better-auth.svg",
- "Claude": "/claude.png", "Google Antigravity": "/Google-Antigravity.png", "Antigravity": "/Google-Antigravity.png",
- "GitHub Copilot": "/github-copilot.svg", "OpenAI Codex": "/codex.svg",
- "Testing": "/test.png", "DevOps": "/devops.png", "Cloud": "/cloud.png",
-};
-const toolkitIcons: Record<string, typeof Code2> = {
- "Languages": Code2, "Frontend": MonitorSmartphone, "Backend & APIs": Server,
- "Databases & ORM": Database, "Deployment & Delivery": CloudUpload,
- "Authentication": ShieldCheck, "AI Tools": BrainCircuit, "Currently Learning": BookOpen,
-};
 const qualities = [
  {icon:UserRound,title:"Problem Solver",text:"I enjoy breaking down problems and finding simple, effective solutions."},
  {icon:BookOpen,title:"Continuous Learner",text:"Always exploring new technologies and improving my skills."},
@@ -266,21 +239,16 @@ export default function Home() {
  <div className="hero-copy"><p className="availability"><span/>Open to Opportunities</p><h1 id="hero-title"><span>Mark Angel Concina</span></h1><p className="hero-description">A passionate full stack developer who builds real web applications<br className="desktop-break"/> and is eager to contribute, learn, and grow in a dynamic team.</p>
  <div className="hero-actions"><a className="button button-primary" href="#projects"><Code2 aria-hidden="true"/>View Projects<ArrowRight aria-hidden="true"/></a><a className="button button-outline" href={"mailto:"+siteConfig.email}><Mail aria-hidden="true"/>Contact Me</a></div>
  <div className="hero-facts">{[{icon:GraduationCap,title:"BSIT Graduate",text:"Information Technology"},{icon:ChartNoAxesColumnIncreasing,title:"Always Learning",text:"Better Every Day"},{icon:Zap,title:"Ready to Contribute",text:"Let’s Build Together"}].map(({icon:Icon,title,text})=><div className="hero-fact" key={title}><span className="icon-circle"><Icon aria-hidden="true"/></span><span><strong>{title}</strong><small>{text}</small></span></div>)}</div></div>
- <div className="hero-art"><div className="portrait-glow"/><span className="orb orb-one"/><span className="orb orb-two"/><span className="orb orb-three"/><Image className="portrait" src="/profile.png" alt="Mark Angel Concina in a cream Barong Tagalog" width={1086} height={1448} priority sizes="(max-width: 600px) 80vw, 370px"/>
+ <div className="hero-art">
+ <AsciiPortrait />
  <p className="handwriting" aria-hidden="true"><span className="handwriting-word">Good</span><span className="handwriting-word">Code</span><span className="handwriting-word">Brighter</span><span className="handwriting-word">Tomorrow<i className="handwriting-underline"/></span></p>
  <div className="developer-card"><div className="code-title"><span className="window-dots"><i/><i/><i/></span><span>developer.ts</span></div><pre><code><span className="code-purple">const</span> <span className="code-blue">developer</span> = {'{'}<br/>{'  '}<span className="code-purple">name</span>: <span className="code-green">&quot;Mark Angel Concina&quot;</span>,<br/>{'  '}<span className="code-purple">role</span>: <span className="code-green">&quot;Full Stack Developer&quot;</span>,<br/>{'  '}<span className="code-purple">mindset</span>: <span className="code-green">&quot;Always Learning&quot;</span>,<br/>{'  '}<span className="code-purple">goal</span>: <span className="code-green">&quot;Build. Contribute. Grow.&quot;</span><br/>{'}'};</code></pre></div>
  <div className="stats-card"><div><Users aria-hidden="true"/><strong>100%</strong><small>Dedication</small></div><div><Heart aria-hidden="true"/><strong>∞</strong><small>Growth</small></div></div>
  </div></div></section>
  <section className="section about about-skills" id="about" aria-labelledby="about-title"><div className="container about-skills-inner"><div className="about-grid"><div className="about-copy"><p className="eyebrow">About Me & Skills</p><h2 id="about-title">Build. Learn. Grow.</h2><p>I’m a BSIT graduate and an aspiring full stack developer who is passionate about creating meaningful web applications. I enjoy both frontend and backend development, and I’m always excited to learn new technologies, take on challenges, and collaborate with others to build solutions that make an impact.</p></div><div className="qualities"><p className="section-note">“A curious mind, a stronger tomorrow.”</p><div className="quality-grid">{qualities.map(({icon:Icon,title,text})=><article className="quality-card" key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p></article>)}</div></div></div>
 <div className="about-toolkit" id="skills" role="region" aria-labelledby="skills-title">
- <div className="section-heading"><div><p className="eyebrow">My Toolkit</p><h2 id="skills-title">Technologies I Work With</h2></div><p className="section-note">From the first line of code to the final deployment.</p></div>
- <div className="toolkit-groups">{toolkit.map(group => {
-  const GroupIcon = toolkitIcons[group.title];
-  return <article className="toolkit-group" key={group.title}>
-   <h3><GroupIcon aria-hidden="true"/>{group.title}</h3>
-   <ul className="skill-list">{group.items.map(name => <li key={name}>{skillImages[name] ? <Image src={skillImages[name]} alt="" width={26} height={26}/> : <GroupIcon aria-hidden="true"/>}<span>{name}</span></li>)}</ul>
-  </article>;
- })}</div>
+ <div className="section-heading"><div><p className="eyebrow">My Toolkit</p><h2 id="skills-title">Technologies I Work With</h2></div><p className="section-note">Press a key to explore the stack.</p></div>
+ <TechKeyboard projects={projects.map(({name, variant, stack}) => ({name, variant, stack}))} />
 </div>
 </div></section>
 
@@ -290,7 +258,7 @@ export default function Home() {
   <div className="project-grid" id="all-projects">{projects.map(project => {
    const preview = project.previewImage ?? (project.variant === "redis" ? {src: "/redis-caching.png", width: 1837, height: 850, alt: "Redis caching and rate limiting Task API documentation"} : null);
    const projectLink = project.liveDemo ?? project.sourceCode;
-   return <article className="project-card" key={project.name}>
+   return <article className="project-card" id={`project-${project.variant}`} key={project.name}>
     {projectLink ? <a className="project-thumbnail" href={projectLink} target="_blank" rel="noreferrer" aria-label={"Explore " + project.name}>
      {preview ? <Image src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 68px) / 2), (max-width: 1696px) calc((100vw - 128px) / 2), 784px"/> : <span className="project-placeholder"><Mail aria-hidden="true"/><strong>Letterly</strong><span>Personalized pages. Meaningful connections.</span><small>Currently in development</small></span>}
     </a> : <div className="project-thumbnail">
