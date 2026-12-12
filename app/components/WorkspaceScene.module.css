@@ -1,0 +1,59 @@
+.scene {
+  --zenith: #0a1d2b;
+  --horizon: #388e91;
+  --sunlight: #9dfddc;
+  --mountain: #2a686e;
+  --ridge: #1c535b;
+  position: relative;
+  overflow: hidden;
+  margin-left: -32%;
+}
+.scene::before { content: ""; display: block; aspect-ratio: 2.42; }
+.scene[data-day="true"] {
+  --zenith: #5198bf;
+  --horizon: #ffc694;
+  --sunlight: #fff2b6;
+  --mountain: #aa7575;
+  --ridge: #695b66;
+}
+.scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent 4%, black 46%);
+}
+.scene button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #d3ffed59;
+  background: #081d21de;
+  color: #eefff8;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+.scene button:hover { background: #183f40; }
+.scene button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.scene button svg { width: 16px; height: 16px; }
+.scene[data-day="true"] .stars { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene stop, .scene path, .scene circle { transition: fill .6s, stop-color .6s; }
+  .stars { transition: opacity .4s; }
+  .steam { animation: rise 3s ease-in-out infinite; }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(6px); }
+    40% { opacity: .7; }
+    100% { opacity: 0; transform: translateY(-15px); }
+  }
+}
+@media (max-width: 720px) {
+  .scene { margin: -8px 0 0; }
+  .scene::before { aspect-ratio: 2.1; }
+  .scene > svg { mask-image: linear-gradient(transparent, black 36%); }
+}

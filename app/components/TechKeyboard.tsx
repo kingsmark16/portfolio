@@ -39,6 +39,7 @@ const shortNames: Record<string, string> = {
 const projectLabels: Record<string, string> = { redis: "Redis Rate Limiter", report: "Heuristic Evaluation" };
 const normalize = (name: string) => name.toLowerCase().replace(/[. ]/g, "");
 type Project = { name: string; variant: string; stack: readonly string[] };
+const uses = (project: Project, name: string) => project.stack.some(item => normalize(item) === normalize(name));
 
 function Logo({ name }: { name: string }) {
   return <Image className={lightIcons.has(name) ? styles.light : undefined} src={skillImages[name]} width={48} height={48} alt="" />;
@@ -46,11 +47,28 @@ function Logo({ name }: { name: string }) {
 
 export default function TechKeyboard({ projects }: { projects: Project[] }) {
   const [index, setIndex] = useState(0);
-  const active = keys[index];
-  const related = projects.filter(project => project.stack.some(item => normalize(item) === normalize(active.name)));
-  const step = (offset: number) => setIndex(current => (current + offset + keys.length) % keys.length);
+  const [variant, setVariant] = useState("");
+  const project = projects.find(item => item.variant === variant);
+  const available = project ? keys.filter(key => uses(project, key.name)) : keys;
+  const active = available[index];
+  const related = projects.filter(item => uses(item, active.name));
+  const count = available.length;
+  const step = (offset: number) => setIndex(current => (current + offset + count) % count);
 
   return (
+    <>
+    <div className="section-heading">
+      <div><p className="eyebrow">My Toolkit</p><h2 id="skills-title">Technologies I Work With</h2></div>
+      <label className={styles.picker}>
+        Explore by project
+        <select value={variant} onChange={event => { setVariant(event.target.value); setIndex(0); }}>
+          <option value="">All technologies</option>
+          {projects.filter(item => keys.some(key => uses(item, key.name))).map(item => (
+            <option key={item.variant} value={item.variant}>{projectLabels[item.variant] ?? item.name}</option>
+          ))}
+        </select>
+      </label>
+    </div>
     <div className={styles.deck}>
       <div className={styles.screen}>
         <div className={styles.controls}>
@@ -72,21 +90,24 @@ export default function TechKeyboard({ projects }: { projects: Project[] }) {
       </div>
       <div className={styles.board} role="group" aria-label="Technology keys"
         onKeyDown={event => {
-          const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, Home: -index, End: keys.length - index - 1 };
+          const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, Home: -index, End: count - index - 1 };
           if (!(event.key in offsets) || event.altKey || event.ctrlKey || event.metaKey) return;
           event.preventDefault();
-          const next = (index + offsets[event.key] + keys.length) % keys.length;
+          const next = (index + offsets[event.key] + count) % count;
           setIndex(next);
-          event.currentTarget.querySelectorAll("button")[next].focus();
+          event.currentTarget.querySelectorAll<HTMLButtonElement>("button:enabled")[next].focus();
         }}>
-        {keys.map(({ name, category }, i) => (
-          <button key={name} type="button" aria-pressed={index === i} aria-label={name}
+        {keys.map(key => {
+          const { name, category } = key;
+          const i = available.indexOf(key);
+          return <button key={name} type="button" disabled={i < 0} aria-pressed={index === i} aria-label={name}
             tabIndex={index === i ? 0 : -1} title={category + " / " + name} onClick={() => setIndex(i)}>
             <Logo name={name} />
             <span>{shortNames[name] ?? name}</span>
-          </button>
-        ))}
+          </button>;
+        })}
       </div>
     </div>
+    </>
   );
 }

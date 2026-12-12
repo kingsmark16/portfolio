@@ -1,7 +1,8 @@
 import Image from "next/image";
+import WorkspaceScene from "./components/WorkspaceScene";
+import CareerScene from "./components/CareerScene";
 import TechKeyboard from "./components/TechKeyboard";
-import AsciiPortrait from "./components/AsciiPortrait";
-import { ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Scale, Target, Trophy, UserRound, Users, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Target, Trophy, Puzzle, Users, Zap } from "lucide-react";
 import { siteConfig } from "./site-config";
 import PortfolioNavigation from "./components/PortfolioNavigation";
 import GitHubActivity from "./components/GitHubActivity";
@@ -222,10 +223,10 @@ const structuredData = {
 
 
 const qualities = [
- {icon:UserRound,title:"Problem Solver",text:"I enjoy breaking down problems and finding simple, effective solutions."},
- {icon:BookOpen,title:"Continuous Learner",text:"Always exploring new technologies and improving my skills."},
- {icon:Target,title:"Goal Oriented",text:"Focused on building a successful career in software development."},
- {icon:Users,title:"Team Player",text:"I work with teammates through clear communication, shared goals, and constructive feedback."}
+  { icon: Puzzle, title: "Problem Solver", text: "I enjoy breaking down problems and finding simple, effective solutions." },
+  { icon: BookOpen, title: "Continuous Learner", text: "Always exploring new technologies and improving my skills." },
+  { icon: Target, title: "Goal Oriented", text: "Focused on building a successful career in software development." },
+  { icon: Users, title: "Team Player", text: "I work with teammates through clear communication, shared goals, and constructive feedback." },
 ];
 export default function Home() {
  return <>
@@ -240,14 +241,32 @@ export default function Home() {
  <div className="hero-actions"><a className="button button-primary" href="#projects"><Code2 aria-hidden="true"/>View Projects<ArrowRight aria-hidden="true"/></a><a className="button button-outline" href={"mailto:"+siteConfig.email}><Mail aria-hidden="true"/>Contact Me</a></div>
  <div className="hero-facts">{[{icon:GraduationCap,title:"BSIT Graduate",text:"Information Technology"},{icon:ChartNoAxesColumnIncreasing,title:"Always Learning",text:"Better Every Day"},{icon:Zap,title:"Ready to Contribute",text:"Let’s Build Together"}].map(({icon:Icon,title,text})=><div className="hero-fact" key={title}><span className="icon-circle"><Icon aria-hidden="true"/></span><span><strong>{title}</strong><small>{text}</small></span></div>)}</div></div>
  <div className="hero-art">
- <AsciiPortrait />
+ <Image className="portrait" src="/new_profile.png" alt="Mark Angel Concina" width={1254} height={1254} priority />
  <p className="handwriting" aria-hidden="true"><span className="handwriting-word">Good</span><span className="handwriting-word">Code</span><span className="handwriting-word">Brighter</span><span className="handwriting-word">Tomorrow<i className="handwriting-underline"/></span></p>
  <div className="developer-card"><div className="code-title"><span className="window-dots"><i/><i/><i/></span><span>developer.ts</span></div><pre><code><span className="code-purple">const</span> <span className="code-blue">developer</span> = {'{'}<br/>{'  '}<span className="code-purple">name</span>: <span className="code-green">&quot;Mark Angel Concina&quot;</span>,<br/>{'  '}<span className="code-purple">role</span>: <span className="code-green">&quot;Full Stack Developer&quot;</span>,<br/>{'  '}<span className="code-purple">mindset</span>: <span className="code-green">&quot;Always Learning&quot;</span>,<br/>{'  '}<span className="code-purple">goal</span>: <span className="code-green">&quot;Build. Contribute. Grow.&quot;</span><br/>{'}'};</code></pre></div>
  <div className="stats-card"><div><Users aria-hidden="true"/><strong>100%</strong><small>Dedication</small></div><div><Heart aria-hidden="true"/><strong>∞</strong><small>Growth</small></div></div>
  </div></div></section>
- <section className="section about about-skills" id="about" aria-labelledby="about-title"><div className="container about-skills-inner"><div className="about-grid"><div className="about-copy"><p className="eyebrow">About Me & Skills</p><h2 id="about-title">Build. Learn. Grow.</h2><p>I’m a BSIT graduate and an aspiring full stack developer who is passionate about creating meaningful web applications. I enjoy both frontend and backend development, and I’m always excited to learn new technologies, take on challenges, and collaborate with others to build solutions that make an impact.</p></div><div className="qualities"><p className="section-note">“A curious mind, a stronger tomorrow.”</p><div className="quality-grid">{qualities.map(({icon:Icon,title,text})=><article className="quality-card" key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p></article>)}</div></div></div>
+ <section className="section about about-skills" id="about" aria-labelledby="about-title">
+ <div className="container about-skills-inner">
+   <div className="about-grid">
+     <div className="about-copy">
+       <p className="eyebrow">About Me &amp; Skills</p>
+       <h2 id="about-title">Build. Learn. <span>Grow.</span></h2>
+       <p>I’m a BSIT graduate and an aspiring full stack developer who is passionate about creating meaningful web applications. I enjoy both frontend and backend development, and I’m always excited to learn new technologies, take on challenges, and collaborate with others to build solutions that make an impact.</p>
+       <blockquote>“A curious mind, a stronger tomorrow.”</blockquote>
+     </div>
+     <WorkspaceScene />
+     <ul className="quality-grid" aria-label="How I work">
+       {qualities.map(({ icon: Icon, title, text }) => (
+         <li className="quality-card" key={title}>
+           <Icon aria-hidden="true" />
+           <h3>{title}</h3>
+           <p>{text}</p>
+         </li>
+       ))}
+     </ul>
+   </div>
 <div className="about-toolkit" id="skills" role="region" aria-labelledby="skills-title">
- <div className="section-heading"><div><p className="eyebrow">My Toolkit</p><h2 id="skills-title">Technologies I Work With</h2></div><p className="section-note">Press a key to explore the stack.</p></div>
  <TechKeyboard projects={projects.map(({name, variant, stack}) => ({name, variant, stack}))} />
 </div>
 </div></section>
@@ -279,22 +298,27 @@ export default function Home() {
 <GitHubActivity/>
 <section className="section experience" id="experience" aria-labelledby="experience-title">
  <div className="container">
-  <div className="section-heading"><h2 id="experience-title">Experience</h2></div>
+  <div className="section-heading">
+    <h2 id="experience-title">Experience</h2>
+    <a className="career-resume" href={siteConfig.resumeUrl} target="_blank" rel="noreferrer">
+      View resume <ExternalLink aria-hidden="true"/>
+    </a>
+  </div>
   <div className="career-layout">
     <article className="career-role career-current">
-      <Scale className="career-watermark" aria-hidden="true"/>
+      <CareerScene law />
       <p className="career-date"><time dateTime="2026-12">December 2026</time> – Present</p>
       <div className="career-identity">
+        <h3>Rust Programmer/<wbr/>Developer</h3>
         <p className="career-employer">Salenga Law Firm</p>
-        <h3>Rust<br/>Programmer/<wbr/>Developer</h3>
       </div>
     </article>
     <article className="career-role">
-      <Building2 className="career-watermark" aria-hidden="true"/>
+      <CareerScene />
       <p className="career-date"><time dateTime="2026-02">February</time> – <time dateTime="2026-05">May 2026</time></p>
       <div className="career-identity">
-        <p className="career-employer">Local Government Unit of San Jose</p>
         <h3>Full Stack Developer Intern</h3>
+        <p className="career-employer">Local Government Unit of San Jose</p>
       </div>
     </article>
   </div>

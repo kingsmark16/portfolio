@@ -151,3 +151,26 @@
 @media (prefers-reduced-motion: reduce) {
   .board button { transition: none; }
 }
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #acc8c0;
+  font-size: 14px;
+}
+.picker select {
+  appearance: auto;
+  font: inherit;
+  color: var(--mint);
+  padding: 0 12px;
+  min-height: 44px;
+  background: #112723;
+  border: 1px solid #356454;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.picker select:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.board button:disabled { opacity: .32; filter: grayscale(1); cursor: default; transform: none; border-color: #38554e; }
+@media (max-width: 760px) {
+  .picker { flex-wrap: wrap; justify-content: center; font-size: 13px; gap: 8px; }
+}
