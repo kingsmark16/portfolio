@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MC logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#061211"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="-4" fill="#4aefbf">MC</text>
+  <path fill="#4aefbf" d="M58 18 50 23 32 13 15 23v18l17 10 18-10 8 5-26 15L6 46V18L32 3Z"/>
+  <path fill="#83ffda" d="M19 39V25l6-3 9 8 9-8 6 3v14l-8 4V33l-7 7-7-7v10Z"/>
 </svg>

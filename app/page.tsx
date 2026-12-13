@@ -228,11 +228,20 @@ const qualities = [
   { icon: Target, title: "Goal Oriented", text: "Focused on building a successful career in software development." },
   { icon: Users, title: "Team Player", text: "I work with teammates through clear communication, shared goals, and constructive feedback." },
 ];
+function Brand() {
+  return (
+    <a className="brand" href="#home" aria-label="Mark Angel Concina, home">
+      <Image className="monogram" src="/monogram.svg" alt="" width={44} height={44} />
+      <span><strong>Mark Angel Concina</strong><small>Full Stack Developer</small></span>
+    </a>
+  );
+}
+
 export default function Home() {
  return <>
  <a className="skip-link" href="#main-content">Skip to main content</a>
  <header className="site-header"><div className="header-inner">
- <a className="brand" href="#home" aria-label="Mark Angel Concina, home"><span className="monogram">MC</span><span><strong>Mark Angel Concina</strong><small>Full Stack Developer</small></span></a>
+ <Brand/>
  <PortfolioNavigation/><a className="button resume-button" href={siteConfig.resumeUrl} target="_blank" rel="noreferrer"><Download aria-hidden="true"/>Resume</a>
  </div></header>
  <main id="main-content">
@@ -367,7 +376,7 @@ export default function Home() {
   </div>
  </div>
 </section>
-</main><footer className="container footer"><a className="brand" href="#home"><span className="monogram">MC</span><span><strong>Mark Angel Concina</strong><small>Full Stack Developer</small></span></a><p>Build today.<br/>A better tomorrow.</p><div className="footer-end"><a href="#home" className="footer-top">Back to top <ArrowRight aria-hidden="true"/></a><small>© {new Date().getFullYear()} Mark Angel Concina. All rights reserved.</small></div></footer>
+</main><footer className="container footer"><Brand/><p>Build today.<br/>A better tomorrow.</p><div className="footer-end"><a href="#home" className="footer-top">Back to top <ArrowRight aria-hidden="true"/></a><small>© {new Date().getFullYear()} Mark Angel Concina. All rights reserved.</small></div></footer>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
  </>;
 }
