@@ -72,7 +72,7 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
 
       // Keep completed triggers registered until matchMedia cleanup. Removing once
       // triggers during initial refresh can mutate GSAP's list on restored scroll.
-      select(".about-copy, .section-heading, .quality-card, .project-card, .github-stat, .github-calendar-card, .github-highlights > article, .contact-copy, .contact-tile, .contact-social-block").forEach((element: HTMLElement) => {
+      select(".about-copy, .section-heading, .quality-card, .github-stat, .github-calendar-card, .github-highlights > article, .contact-copy, .contact-tile, .contact-social-block").forEach((element: HTMLElement) => {
         // Already painted or restored content must never disappear during hydration.
         if (restoring || element.getBoundingClientRect().top < window.innerHeight) return;
         const animation = gsap.from(element, {
