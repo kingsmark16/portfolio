@@ -263,16 +263,24 @@ html { scroll-padding-top: var(--intro-header-height); }
   .about-toolkit .section-note { text-align: left; }
 }
 @media (max-width: 720px) {
-  .about-skills .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-skills .about-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .about-skills .about-copy { padding: 20px; }
+  .about-skills .about-copy .eyebrow { justify-content: center; }
+  .about-skills .about-copy>p:not(.eyebrow) { margin-inline: auto; }
   .about-skills .about-copy h2 { font-size: clamp(26px, 7.8vw, 36px); }
   .about-skills .quality-grid { padding: 20px; }
-  .about-skills .quality-card { font-size: 12px; gap: 6px; }
+  .about-skills .quality-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .about-skills .quality-card p { flex-basis: 100%; }
   .about-skills .quality-card>svg { width: 16px; height: 16px; }
 }
 @media (max-width: 500px) {
   .about-skills .quality-grid { grid-template-columns: 1fr; }
-  .about-skills .quality-card p { grid-column: 2; }
 }
 @media (max-width: 600px) {
   .about-skills-inner { width: calc(100% - 32px); }
@@ -546,7 +554,6 @@ html { scroll-padding-top: var(--intro-header-height); }
  .about-toolkit .section-heading,
  .projects-showcase .section-heading,.github-section .section-heading,
  .experience .section-heading{justify-content:center;text-align:center}
- .about-skills .about-copy>p:not(.eyebrow){margin-inline:auto}
  .about-toolkit .section-heading>div,.projects-showcase .section-heading>div,
  .github-section .section-heading>div,.experience .section-heading>div{width:100%;text-align:center}
  .about-toolkit .section-note,.projects-showcase .section-note,.experience .section-note{width:100%;text-align:center}

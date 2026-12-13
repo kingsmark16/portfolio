@@ -62,22 +62,24 @@ export default function WorkspaceScene() {
         </g>
         <path fill="#102e31" d="M0 288h760v72H0z"/>
         <path fill="#071b1e" d="M0 336h760v24H0z"/>
-        <ellipse cx="419" cy="310" rx="187" ry="13" fill="#051b20" opacity=".8"/>
-        <g transform="translate(308 173)">
-          <rect width="191" height="123" rx="8" fill="#06191d" stroke="#699e98" strokeWidth="2"/>
-          <rect x="8" y="8" width="175" height="107" rx="4" fill="url(#studio-lid)"/>
-          <g fill="none" stroke="#70ffcc" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5">
-            <path d="M79 46L62 61l17 15m34-30 17 15-17 15m-12-37L89 83"/>
+        <g className={styles.desk}>
+          <ellipse cx="419" cy="310" rx="187" ry="13" fill="#051b20" opacity=".8"/>
+          <g transform="translate(308 173)">
+            <rect width="191" height="123" rx="8" fill="#06191d" stroke="#699e98" strokeWidth="2"/>
+            <rect x="8" y="8" width="175" height="107" rx="4" fill="url(#studio-lid)"/>
+            <g fill="none" stroke="#70ffcc" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5">
+              <path d="M79 46L62 61l17 15m34-30 17 15-17 15m-12-37L89 83"/>
+            </g>
+            <path fill="#456b6a" d="M0 123h191l26 16H-26z"/>
+            <path fill="#091f25" d="M8 125h175l11 7H-3zm70 9h35l4 4H74z"/>
+            <path fill="#95bcb1" d="M-26 139h243l-5 4H-21z"/>
           </g>
-          <path fill="#456b6a" d="M0 123h191l26 16H-26z"/>
-          <path fill="#091f25" d="M8 125h175l11 7H-3zm70 9h35l4 4H74z"/>
-          <path fill="#95bcb1" d="M-26 139h243l-5 4H-21z"/>
-        </g>
-        <g transform="translate(548 263)">
-          <path fill="none" stroke="#c49d78" strokeWidth="6" d="M36 8q28-4 12 15l-11 4"/>
-          <path fill="#e6c498" d="M0 0h40v27q0 12-12 12H12Q0 39 0 27z"/>
-          <path fill="#bb916e" d="M28 0h12v27q0 12-12 12H16q12-4 12-14z"/>
-          <path className={styles.steam} fill="none" stroke="#fff6dc" strokeWidth="2" strokeLinecap="round" d="M12-8q7-8 0-15t0-16M25-8q7-8 0-15t0-16"/>
+          <g transform="translate(548 263)">
+            <path fill="none" stroke="#c49d78" strokeWidth="6" d="M36 8q28-4 12 15l-11 4"/>
+            <path fill="#e6c498" d="M0 0h40v27q0 12-12 12H12Q0 39 0 27z"/>
+            <path fill="#bb916e" d="M28 0h12v27q0 12-12 12H16q12-4 12-14z"/>
+            <path className={styles.steam} fill="none" stroke="#fff6dc" strokeWidth="2" strokeLinecap="round" d="M12-8q7-8 0-15t0-16M25-8q7-8 0-15t0-16"/>
+          </g>
         </g>
       </svg>
       <button type="button" onClick={() => setDay(!day)} aria-label={toggleLabel} title={toggleLabel}>

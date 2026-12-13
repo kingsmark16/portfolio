@@ -53,6 +53,8 @@
   }
 }
 @media (max-width: 720px) {
+  /* Align the laptop center (403.5) with the SVG midpoint (380). */
+  .desk { transform: translateX(-23.5px); }
   .scene { margin: -8px 0 0; }
   .scene::before { aspect-ratio: 2.1; }
   .scene > svg { mask-image: linear-gradient(transparent, black 36%); }
