@@ -342,7 +342,6 @@ export default function Home() {
       <h3 id="faithtech-title">FaithTech Metro Manila Hackathon</h3>
       <time dateTime="2026-11-30">November 30, 2026</time>
       <p>Our team won the <strong>Most Redemptive</strong> award for FaithConneX, our entry in the Church Connectivity &amp; Collaboration challenge. We built a prototype to help churches find nearby congregations on a map and share requests for volunteers or resources.</p>
-      <p>In our demo, a church in Marikina needed a keyboard player for a youth fellowship. Another church saw the request in a shared feed and offered to help. The organizer could then review the offer and find the responding church’s contact details to coordinate directly.</p>
       <a className="button button-outline" href="https://github.com/kingsmark16/FaithConneX">View FaithConneX on GitHub <ExternalLink aria-hidden="true"/></a>
     </div>
     <div className="hackathon-certificates">
