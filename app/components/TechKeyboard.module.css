@@ -80,8 +80,8 @@
 }
 .board img { width: clamp(24px, 2.1vw, 34px); height: clamp(24px, 2.1vw, 34px); }
 @media (min-width: 761px) {
-  .board button:is(:first-child, :nth-child(9), :nth-child(20), :nth-child(28), :nth-child(n+29)) { grid-column: span 3; }
-  .board button:last-child { grid-column: span 2; }
+  .board button:is(:first-child, :nth-child(9), :nth-child(20), :nth-child(28)) { grid-column: span 3; }
+  .board button:nth-last-child(-n+4) { grid-column: span 5; }
 }
 @media (hover: hover) {
   .board button:hover { transform: translateY(-2px); border-color: #72ccb3; }
@@ -134,6 +134,10 @@
   .screen { position: sticky; top: var(--intro-header-height); z-index: 2; align-self: start; }
   .board button { scroll-margin-top: 190px; }
 }
+@media (min-width: 380px) and (max-width: 760px) {
+  .board button:nth-last-child(2) { grid-column: span 3; }
+  .board button:last-child { grid-column: span 2; }
+}
 @media (max-width: 379px) {
   .identity { gap: 6px; }
   .identity h3 { font-size: 16px; }
@@ -142,10 +146,10 @@
   .controls button { width: 36px; height: 40px; }
   .screen { padding: 9px; gap: 8px; }
   .board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .board button:last-child { grid-column: span 2; }
 }
 @media (max-width: 310px) {
   .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .board button:last-child { grid-column: span 2; }
   .identity { align-items: start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {

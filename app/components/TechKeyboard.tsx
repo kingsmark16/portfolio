@@ -13,7 +13,6 @@ const toolkit = [
  { title: "Deployment & Delivery", items: ["Docker", "Azure", "Render", "Vercel", "GitHub Actions", "Nginx", "Git"] },
  { title: "Authentication", items: ["Clerk", "Better Auth"] },
  { title: "AI Tools", items: ["Claude", "Google Antigravity", "GitHub Copilot", "OpenAI Codex"] },
- { title: "Currently Learning", items: ["Testing", "DevOps", "Cloud"] },
 ];
 const skillImages: Record<string, string> = {
  "HTML": "/HTML5.png", "CSS": "/CSS3.png", "JavaScript": "/js.png", "TypeScript": "/typescript.png",
@@ -27,11 +26,10 @@ const skillImages: Record<string, string> = {
  "Clerk": "/Clerk.svg", "Better Auth": "/better-auth.svg",
  "Claude": "/claude.png", "Google Antigravity": "/Google-Antigravity.png", "Antigravity": "/Google-Antigravity.png",
  "GitHub Copilot": "/github-copilot.svg", "OpenAI Codex": "/codex.svg",
- "Testing": "/test.png", "DevOps": "/devops.png", "Cloud": "/cloud.png",
 };
 
 const keys = toolkit.flatMap(group => group.items.map(name => ({ name, category: group.title })));
-const lightIcons = new Set(["Rust", "Next.js", "Prisma", "ExpressJS", "Vercel", "Render", "Better Auth", "GitHub Copilot", "DevOps", "Cloud"]);
+const lightIcons = new Set(["Rust", "Next.js", "Prisma", "ExpressJS", "Vercel", "Render", "Better Auth", "GitHub Copilot"]);
 const shortNames: Record<string, string> = {
   "GitHub Actions": "Actions", "Google Antigravity": "Antigravity",
   "GitHub Copilot": "Copilot", "OpenAI Codex": "Codex",
