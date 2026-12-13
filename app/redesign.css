@@ -34,6 +34,13 @@ html { scroll-padding-top: var(--intro-header-height); }
   background: rgba(10, 22, 22, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  transition: top .22s ease;
+}
+.site-header[data-scrolling-down]:not(:has(:focus-visible)) {
+  top: calc(0px - var(--intro-header-height));
+}
+.site-header[data-scrolling-down]:not(:has(:focus-visible)) + main {
+  --sticky-header-space: 0px;
 }
 .site-header .header-inner {
   width: min(1600px, calc(100% - 96px));

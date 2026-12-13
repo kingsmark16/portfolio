@@ -7,12 +7,23 @@ export default function PortfolioNavigation() {
  const pendingTimer = useRef<number | null>(null);
  useEffect(() => {
  let frame = 0;
+ const header = document.querySelector(".site-header");
+ // Also handle a scroll or deep link that happened before hydration.
+ let lastY = 0;
  const update = () => {
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(() => {
+   // Ignore small touch movements and elastic overscroll at either end.
+   const maxY = document.documentElement.scrollHeight - window.innerHeight;
+   const y = Math.max(0, Math.min(window.scrollY, maxY));
+   if (y === 0 || Math.abs(y - lastY) >= 6) {
+    header?.toggleAttribute("data-scrolling-down", y > lastY);
+    lastY = y;
+   }
+
    if (pendingTarget.current) {
     const target = document.getElementById(pendingTarget.current);
-    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+    const headerHeight = header?.getBoundingClientRect().height ?? 0;
     if (target && Math.abs(target.getBoundingClientRect().top - headerHeight) > 12) {
      setActive(current => current === pendingTarget.current ? current : pendingTarget.current ?? current);
      return;

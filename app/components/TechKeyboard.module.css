@@ -131,7 +131,13 @@
   .board img { width: 23px; height: 23px; }
 }
 @media (max-width: 1150px) and (min-height: 560px) {
-  .screen { position: sticky; top: var(--intro-header-height); z-index: 2; align-self: start; }
+  .screen {
+    position: sticky;
+    top: var(--sticky-header-space, var(--intro-header-height));
+    transition: top .22s ease;
+    z-index: 2;
+    align-self: start;
+  }
   .board button { scroll-margin-top: 190px; }
 }
 @media (min-width: 380px) and (max-width: 760px) {
