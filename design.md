@@ -24,13 +24,17 @@ All six projects are displayed directly in large cards, with local previews, ful
 
 Project readability update: gallery now uses two wide desktop columns and one column at 900px and below. Screenshot aspect ratios remain uncropped. Project descriptions are 16px on desktop; technology badges are 15px with larger padding (13px on phones).
 
-## GitHub activity
+## GitHub Garden
 
-A full-screen GitHub section follows Projects. Live public profile statistics come from api.github.com/users/kingsmark16. Contribution history uses the existing github-contributions-api.jogruber.de integration, with selectable years. Totals, active days, longest streak within the selected range, and busiest day derive from returned daily counts. Profile and calendar load independently with timeouts, cancellation, and retry states. The wide calendar scrolls within its card on phones; a date field exposes daily counts without requiring hover. No API secret is shipped.
+The GitHub section follows Projects. A pixel art greenhouse in `public/github-garden.webp` sits beside the summary on desktop and above it on smaller screens. Each day in the calendar shows bare ground for zero contributions, a sprout for 1–4, leaves for 5–9, a gold flower for 10–19, or a pink flower for 20 or more. The calendar wraps at 27 weeks per row on tablets and 18 on phones. Visitors can choose a date by tapping, using the arrow keys or entering the date directly.
+
+The past year and calendar year views calculate contributions, active days, the longest streak and the busiest day within the displayed dates. The chart groups those contributions by month or weekday. Repository data covers the full account. The total includes public forks, while stars and primary language counts cover original public repositories only. See `app/components/GitHubActivity.module.css` for the responsive layout.
+
+A mint lightning trail moves across the weeks while the calendar is visible. The bolt button on the greenhouse turns it on or off across year changes. Reduced motion and print views keep the calendar still.
 
 ## Expanded closing sections
 
-GitHub statistics now show only contributions and public repositories. Experience uses a spacious two-column grid with larger icons and text. The footer has larger branding, tagline, copyright, and a back-to-top link. These layouts stack on smaller screens.
+Experience uses a spacious two-column grid with larger icons and text. The footer has larger branding, tagline, copyright, and a back-to-top link. These layouts stack on smaller screens.
 
 Contact pairs a “Say hello.” invitation with a pixel art sunset in `public/contact-sunset.webp`. The email link, copy button, phone number, and social profiles sit beside the scene on desktop and above it at 900px and below. The location shows the local time in Pasig City. Without JavaScript, the clock shows UTC+8 and the native contact links remain available. The section styles live in `app/components/ContactSection.module.css`.
 

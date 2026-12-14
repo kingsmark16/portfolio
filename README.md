@@ -27,10 +27,17 @@ The production build writes the static site to `out/`. Push the verified commit 
 - `app/redesign.css`: responsive styles and motion starting states.
 - `app/components/PortfolioMotion.tsx`: GSAP entrances, handwriting sequence, parallax, and scroll progress.
 - `app/components/AnimatedCount.tsx`: accessible GitHub count animations.
-- `app/components/GitHubActivity.tsx`: public GitHub data, contribution calendar, and filters.
+- `app/components/GitHubActivity.tsx` and `ContributionGarden.tsx` render the GitHub charts, calendar and filters.
+- `app/github.ts` loads and validates public data and calculates activity for the selected period.
 - `app/components/PortfolioNavigation.tsx`: section navigation and active states.
 - `app/site-config.ts`: metadata, canonical URL, and contact links.
 - `public/`: images, icons, and the downloadable resume.
+
+## GitHub data
+
+The static export includes a dated copy of the public activity in `app/github-snapshot.json`. The browser refreshes the [contribution history](https://github.com/grubersjoe/github-contributions-api) and public repositories from GitHub independently. If either request fails, its saved data stays visible with a date and a retry button. No credentials are required.
+
+Run `node scripts/refresh-github.mjs` with Node 22.18 or newer to update the saved copy before a release or after changing the GitHub profile in `app/site-config.ts`. The script updates the file only after both requests succeed.
 
 ## Motion verification
 

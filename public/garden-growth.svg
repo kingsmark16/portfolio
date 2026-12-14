@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 16" shape-rendering="crispEdges">
+  <!-- Four stages, each on a 16 pixel square. -->
+  <path fill="#49c486" d="M4 8h3v1h2V8h3v2h-2v1H9v2H7v-2H5v-1H4z"/>
+  <path fill="#86ef9f" d="M4 8h3v1H4zm5 0h3v1H9z"/>
+  <g transform="translate(16)">
+    <path fill="#76ef9b" d="M7 14V9H4V8H3V7H2V4h4v1h2v2h1V5h1V4h4v3h-1v2H9v5z"/>
+    <path fill="#c4ffb8" d="M2 4h4v1H3v2H2zm8 0h4v1h-4z"/>
+    <path fill="#40af66" d="M5 7h2v1h1v1H5zm5 0h3v2H9V8h1z"/>
+  </g>
+  <g id="stem" fill="#a2f986">
+    <path d="M7 8h2v4h1v-2h4v2h-1v1H9v2H7v-2H4v-1H3v-2h3v1h1z" transform="translate(32)"/>
+  </g>
+  <use href="#stem" x="16"/>
+  <path fill="#ffbd43" d="M38 1h4v2h2v1h1v3h-2v2h-6V7h-2V4h1V3h2z"/>
+  <path fill="#fff5a2" d="M38 1h4v1h-4zm-3 3h3v2h-3zm7-1h2v2h-2z"/>
+  <path fill="#e6793e" d="M39 4h2v2h-2z"/>
+  <path fill="#ff76ad" d="M53 1h2v1h2V1h2v1h2v2h1v3h-2v2h-8V7h-2V4h1V2h2z"/>
+  <path fill="#ffc3df" d="M51 2h4v2h-3v2h-2V4h1zm6-1h2v1h1v1h-3z"/>
+  <path fill="#ffe574" d="M54 4h4v3h-4z"/>
+</svg>

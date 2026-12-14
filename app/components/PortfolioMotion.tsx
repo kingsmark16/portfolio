@@ -21,6 +21,21 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
     const restoring = navigation?.type === "reload" || navigation?.type === "back_forward";
     const media = gsap.matchMedia();
     const select = gsap.utils.selector(root);
+    let firstMatch = true;
+    let active = true;
+
+    // GSAP caches initial scroll-behavior once and restores inline "smooth" on refresh;
+    // keep refresh measurements instant and let CSS media/target rules own scroll-behavior.
+    let styleFrame = 0;
+    const onRefreshInit = () => { document.documentElement.style.scrollBehavior = "auto"; };
+    const onRefresh = () => {
+      cancelAnimationFrame(styleFrame);
+      styleFrame = requestAnimationFrame(() => {
+        document.documentElement.style.removeProperty("scroll-behavior");
+      });
+    };
+    ScrollTrigger.addEventListener("refreshInit", onRefreshInit);
+    ScrollTrigger.addEventListener("refresh", onRefresh);
 
     media.add({
       all: "all",
@@ -28,13 +43,26 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
       reduce: "(prefers-reduced-motion: reduce)",
       print: "print",
     }, (context) => {
+      const boot = firstMatch && Boolean(initialEntrance.current);
+      if (!firstMatch) {
+        // Guard against ScrollTrigger losing scroll position when zero triggers were active.
+        const savedY = window.scrollY;
+        queueMicrotask(() => {
+          if (!active) return;
+          const targetY = Math.min(savedY, Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+          if (Math.abs(window.scrollY - targetY) > 1) {
+            window.scrollTo({ top: targetY, behavior: "instant" });
+            ScrollTrigger.update();
+          }
+        });
+      }
       if (context.conditions?.reduce || context.conditions?.print) return;
       const compact = context.conditions?.compact;
       const distance = compact ? 16 : 32;
       const entrances: { element: Element; animation: gsap.core.Animation }[] = [];
 
       // Resizing rebuilds scroll effects without replaying the first-load intro.
-      if (initialEntrance.current && !introduced.current && !restoring && window.scrollY < 40 && !window.location.hash) {
+      if (boot && !introduced.current && !restoring && window.scrollY < 40 && !window.location.hash) {
         const intro = gsap.timeline({ defaults: { duration: 0.7, ease: "power3.out", clearProps: "transform,opacity,visibility" } });
         intro.addLabel("welcome")
           .from(select(".availability"), { opacity: 0, y: 12 }, "welcome")
@@ -53,7 +81,7 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
       // Reveal the handwritten message when it actually enters view on phones.
       // Animate children so the parent's handwritten angle stays CSS-owned.
       const handwritingElement = root.querySelector<HTMLElement>(".handwriting");
-      if (!restoring && handwritingElement && (initialEntrance.current || handwritingElement.getBoundingClientRect().top >= window.innerHeight)) {
+      if (!restoring && handwritingElement && (boot || handwritingElement.getBoundingClientRect().top >= window.innerHeight)) {
         const handwriting = gsap.timeline({
         defaults: { ease: "power3.out" },
         scrollTrigger: { trigger: root.querySelector(".handwriting"), start: "top 94%", toggleActions: "play none none none" },
@@ -72,7 +100,7 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
 
       // Keep completed triggers registered until matchMedia cleanup. Removing once
       // triggers during initial refresh can mutate GSAP's list on restored scroll.
-      select(".about-copy, .section-heading, .quality-card, .github-stat, .github-calendar-card, .github-highlights > article, .contact-copy").forEach((element: HTMLElement) => {
+      select(".about-copy, .section-heading, .quality-card, [data-github-reveal], .contact-copy").forEach((element: HTMLElement) => {
         // Already painted or restored content must never disappear during hydration.
         if (restoring || element.getBoundingClientRect().top < window.innerHeight) return;
         const animation = gsap.from(element, {
@@ -109,13 +137,13 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
       root.addEventListener("focusin", revealFocused);
       return () => root.removeEventListener("focusin", revealFocused);
     });
+    firstMatch = false;
 
     // All starting styles are now installed; release the pre-paint visibility gate.
     delete document.documentElement.dataset.motionBoot;
 
     // Fonts, images, and asynchronous GitHub content can change scroll positions.
     let frame = 0;
-    let active = true;
     const refresh = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => { if (active) ScrollTrigger.refresh(); });
@@ -128,7 +156,11 @@ export default function PortfolioMotion({ children }: { children: ReactNode }) {
       active = false;
       observer.disconnect();
       root.removeEventListener("load", refresh, true);
+      ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(styleFrame);
+      document.documentElement.style.removeProperty("scroll-behavior");
       media.revert();
     };
   }, { scope });

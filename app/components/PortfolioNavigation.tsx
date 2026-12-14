@@ -16,15 +16,17 @@ export default function PortfolioNavigation() {
    // Ignore small touch movements and elastic overscroll at either end.
    const maxY = document.documentElement.scrollHeight - window.innerHeight;
    const y = Math.max(0, Math.min(window.scrollY, maxY));
+   const target = pendingTarget.current ? document.getElementById(pendingTarget.current) : null;
+   // An anchor at the very top leaves no room for the header on an upward jump.
+   const atTop = y > 0 && target !== null && Math.abs(target.getBoundingClientRect().top) < 1;
    if (y === 0 || Math.abs(y - lastY) >= 6) {
-    header?.toggleAttribute("data-scrolling-down", y > lastY);
+    header?.toggleAttribute("data-scrolling-down", y > lastY || atTop);
     lastY = y;
    }
 
    if (pendingTarget.current) {
-    const target = document.getElementById(pendingTarget.current);
     const headerHeight = header?.getBoundingClientRect().height ?? 0;
-    if (target && Math.abs(target.getBoundingClientRect().top - headerHeight) > 12) {
+    if (target && !atTop && Math.abs(target.getBoundingClientRect().top - headerHeight) > 12) {
      setActive(current => current === pendingTarget.current ? current : pendingTarget.current ?? current);
      return;
     }
