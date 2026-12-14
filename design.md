@@ -30,7 +30,9 @@ A full-screen GitHub section follows Projects. Live public profile statistics co
 
 ## Expanded closing sections
 
-GitHub statistics now show only contributions and public repositories. Experience uses a spacious two-column grid with larger icons and text; contact uses a large invitation, prominent email and CV-request actions, contact tiles, and larger social links. The footer has larger branding, tagline, copyright, and a back-to-top link. These layouts stack on smaller screens.
+GitHub statistics now show only contributions and public repositories. Experience uses a spacious two-column grid with larger icons and text. The footer has larger branding, tagline, copyright, and a back-to-top link. These layouts stack on smaller screens.
+
+Contact pairs a “Say hello.” invitation with a pixel art sunset in `public/contact-sunset.webp`. The email link, copy button, phone number, and social profiles sit beside the scene on desktop and above it at 900px and below. The location shows the local time in Pasig City. Without JavaScript, the clock shows UTC+8 and the native contact links remain available. The section styles live in `app/components/ContactSection.module.css`.
 
 GSAP motion is mounted by `app/layout.tsx` through `PortfolioMotion`. The first visit plays a labeled hero timeline, section cards reveal on scroll, milestone cards sequence their icon and text, decorative orbs use scroll parallax, and a fixed mint bar tracks reading progress. At 900px and below, travel distances decrease. Reduced motion and print skip the animation setup. Content stays visible without JavaScript. Scoped matchMedia cleanup owns only this component's animations; font, image, and content size changes refresh scroll positions.
 

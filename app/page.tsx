@@ -1,8 +1,9 @@
 import Image from "next/image";
 import WorkspaceScene from "./components/WorkspaceScene";
 import CareerScene from "./components/CareerScene";
+import ContactSection from "./components/ContactSection";
 import TechKeyboard from "./components/TechKeyboard";
-import { ArrowRight, BookOpen, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, MapPin, Phone, Target, Trophy, Puzzle, Users, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, ChartNoAxesColumnIncreasing, Code2, Download, ExternalLink, GraduationCap, Heart, Mail, Target, Trophy, Puzzle, Users, Zap } from "lucide-react";
 import { siteConfig } from "./site-config";
 import PortfolioNavigation from "./components/PortfolioNavigation";
 import GitHubActivity from "./components/GitHubActivity";
@@ -199,19 +200,7 @@ export default function Home() {
   </ul>
  </div></section>
 
-<section className="section contact" id="contact" aria-labelledby="contact-title">
- <div className="container contact-inner">
-  <div className="contact-copy"><p className="eyebrow">Get in Touch</p><h2 id="contact-title">Let’s Build<br/>Something Great</h2><p>I’m open to job opportunities, collaborations, or just a friendly chat about technology!</p>
-   <div className="contact-actions"><a className="button button-primary" href={"mailto:"+siteConfig.email}><Mail aria-hidden="true"/>Let’s Talk <ArrowRight aria-hidden="true"/></a></div>
-  </div>
-  <div className="contact-info">
-   <a className="contact-tile" href={"mailto:"+siteConfig.email}><span className="icon-circle"><Mail aria-hidden="true"/></span><span>Email<small>{siteConfig.email}</small></span><ArrowRight aria-hidden="true"/></a>
-   <div className="contact-tile"><span className="icon-circle"><MapPin aria-hidden="true"/></span><span>Location<small>Philippines</small></span></div>
-   <a className="contact-tile" href={"tel:"+siteConfig.telephone}><span className="icon-circle"><Phone aria-hidden="true"/></span><span>Phone<small>+63 969 445 1271</small></span><ArrowRight aria-hidden="true"/></a>
-   <div className="contact-social-block"><h3>Connect with me</h3><div className="socials">{[["github","GitHub"],["linkedin","LinkedIn"],["facebook","Facebook"]].map(([key,label])=><a key={key} href={siteConfig.socialLinks[key as "github"|"linkedin"|"facebook"]} target="_blank" rel="noreferrer" aria-label={label}><Image src={"/"+key+".png"} alt="" width={28} height={28}/></a>)}<a href={"mailto:"+siteConfig.email} aria-label="Send email"><Mail aria-hidden="true"/></a></div></div>
-  </div>
- </div>
-</section>
+<ContactSection />
 </main><footer className="container footer"><Brand/><p>Build today.<br/>A better tomorrow.</p><div className="footer-end"><a href="#home" className="footer-top">Back to top <ArrowRight aria-hidden="true"/></a><small>© {new Date().getFullYear()} Mark Angel Concina. All rights reserved.</small></div></footer>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
  </>;

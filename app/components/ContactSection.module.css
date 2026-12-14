@@ -1,0 +1,275 @@
+.section {
+  --radius: 10px;
+  --edge: color-mix(in srgb, var(--mint) 38%, var(--line));
+  --panel: color-mix(in srgb, var(--bg) 86%, transparent);
+  position: relative;
+  isolation: isolate;
+  /* The sticky navigation slides away on the jump to this last section. */
+  scroll-margin-top: calc(-1 * var(--intro-header-height));
+  background: radial-gradient(ellipse at 30% 50%, var(--surface), var(--bg) 75%);
+}
+
+.content {
+  padding-top: clamp(44px, 7vw, 72px);
+  text-align: center;
+}
+
+.availability, .actions, .actions a, .profiles, .profiles a, .location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.availability {
+  gap: 13px;
+  color: var(--mint);
+  font: 700 12px/1.5 ui-monospace, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.availability::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
+}
+.content h2 {
+  margin-block: 16px;
+  font-size: clamp(42px, 12.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.content h2 span { color: var(--mint); }
+.content h2 svg {
+  width: .79em;
+  height: .79em;
+  margin-left: .23em;
+  vertical-align: -.03em;
+  rotate: -12deg;
+  filter: drop-shadow(0 4px var(--bg));
+}
+.intro {
+  max-width: 47ch;
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.actions {
+  --height: clamp(50px, 4vw, 60px);
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(32px, 2.3vw, 36px);
+  font-size: clamp(15px, 1.12vw, 18px);
+  font-weight: 650;
+  font-style: normal;
+}
+.actions a {
+  gap: 10px;
+  min-height: var(--height);
+  padding-inline: 18px;
+  border-radius: var(--radius);
+}
+.actions svg { width: 1.18em; height: 1.18em; stroke-width: 2; }
+.email {
+  display: flex;
+  position: relative;
+  max-width: 100%;
+  color: var(--bg);
+  background: var(--mint);
+  border-radius: var(--radius);
+  box-shadow: 0 3px color-mix(in srgb, var(--mint) 55%, var(--bg));
+}
+.email a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.email a span { user-select: all; }
+.email a span::selection { color: var(--text); background: var(--bg); }
+.email button {
+  flex: 0 0 var(--height);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--bg) 24%, transparent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  transition: background .18s;
+}
+.email :is(a, button):focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: -5px;
+}
+.email :is(a, button):hover { background: color-mix(in srgb, var(--mint), var(--text) 25%); }
+.email :is(a, button):active { background: color-mix(in srgb, var(--mint), var(--bg) 15%); }
+.feedback:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  color: var(--mint);
+  font-size: 13px;
+}
+.phone {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+}
+.phone svg, .location svg { color: var(--mint); }
+.phone:hover { border-color: var(--mint); background: var(--surface); }
+.phone:active, .profiles a:active { color: var(--mint); }
+.profiles {
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 2.2vw, 36px);
+  margin-top: clamp(18px, 2.2vw, 32px);
+}
+.profiles a {
+  min-height: 44px;
+  gap: 8px;
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 600;
+}
+.profiles img {
+  object-fit: contain;
+  filter: grayscale(1) invert(1) brightness(1.9);
+}
+.profiles svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  transition: translate .18s;
+}
+.profiles a:hover, .profiles a:hover svg { color: var(--mint); }
+
+/* The scene flows below the links until the text and sunset fit side by side. */
+.scene {
+  position: relative;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: clamp(210px, 62vw, 440px);
+  padding: 16px;
+}
+.scene img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  mask-image: linear-gradient(transparent, black 24%);
+}
+.scene > svg {
+  position: absolute;
+  left: 57%;
+  top: 18%;
+  width: clamp(24px, 3vw, 52px);
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0;
+}
+.section:has(.email:is(:hover, :focus-within)) .scene > svg { opacity: 1; }
+.location {
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  color: var(--text);
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 600;
+}
+.location svg { width: 1.2em; height: 1.2em; }
+.location span {
+  padding-left: 10px;
+  border-left: 1px solid var(--edge);
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+  white-space: nowrap;
+}
+
+@media (max-width: 580px) {
+  .actions { flex-direction: column; }
+  .email, .phone { width: min(100%, 330px); }
+  .email a { padding-inline: 10px; }
+  .profiles { gap: 0 6vw; }
+  .profiles a { gap: 6px; }
+  .profiles svg { display: none; }
+}
+@media (max-width: 370px) {
+  .actions, .profiles a { font-size: 14px; }
+  .profiles { column-gap: 12px; }
+  .profiles img { width: 17px; height: 17px; }
+}
+@media (min-width: 901px) {
+  .section {
+    display: grid;
+    align-items: center;
+    /* Keep the footer in view without cropping the cat in tall windows. */
+    min-height: max(clamp(540px, 40vw, 760px), min(50vw, 100svh - 180px, 940px));
+  }
+  .content {
+    width: 48%;
+    text-align: left;
+    padding-block: clamp(56px, 5vw, 88px);
+  }
+  .content h2 { font-size: clamp(64px, 6.4vw, 112px); }
+  .intro { margin-inline: 0; }
+  .availability, .actions, .profiles { justify-content: flex-start; }
+  .scene {
+    position: absolute;
+    inset: 0 max(0px, 50% - 1100px) 0 auto;
+    width: min(69%, 1518px);
+    padding: clamp(24px, 3vw, 48px) clamp(48px, 50vw - 800px, 300px);
+    justify-content: flex-end;
+  }
+  .scene img {
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .25) 16%, black 36%);
+  }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .actions { flex-direction: column; align-items: flex-start; }
+  .phone, .email { width: min(100%, 310px); }
+  .scene { padding: 24px; }
+  .intro { max-width: 36ch; }
+  .profiles svg { display: none; }
+}
+@media (min-width: 2201px) {
+  .scene img { mask-image: linear-gradient(to right, transparent, black 36% 86%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profiles a:hover svg { translate: 2px -2px; }
+  .content h2 svg { transition: rotate .3s, translate .3s; }
+  .content:has(.email:is(:hover, :focus-within)) h2 svg {
+    rotate: 7deg;
+    translate: 0 -.12em;
+  }
+  .scene > svg {
+    scale: .5;
+    transition: opacity .2s, scale .35s cubic-bezier(.2, 1.8, .4, 1);
+  }
+  .section:has(.email:is(:hover, :focus-within)) .scene > svg { scale: 1; }
+}
+@media (scripting: none), print {
+  .section { scroll-margin-top: 0; }
+  .email button { display: none; }
+  .email a { border-radius: var(--radius); }
+}
+@media print {
+  .section, .scene, .content { display: block; position: static; width: 100%; padding: 0; }
+  .section, .scene { min-height: 0; }
+  .scene img, .scene > svg, .location span, .content h2 svg { display: none; }
+  .section, .email, .location, .phone { background: none; box-shadow: none; border: 0; }
+  .email, .location, .intro, .availability, .content h2 span { color: inherit; }
+  .content h2 { font-size: 26px; }
+}

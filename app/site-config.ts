@@ -9,11 +9,15 @@ function normalizeSiteUrl(value: string) {
   return withProtocol.replace(/\/+$/, "");
 }
 
+const city = "Pasig City";
+const location = `${city}, Philippines`;
+
 export const siteConfig = {
   name: "Mark Angel Concina",
+  location,
   title: "Mark Angel Concina | Full Stack Developer",
   description:
-    "Mark Angel Concina is a full stack developer from Camarines Sur, Philippines. He builds practical, responsive web applications with modern frontend and backend technologies, databases, APIs, and cloud deployment.",
+    `Mark Angel Concina is a full stack developer based in ${location}. He builds practical, responsive web applications with modern frontend and backend technologies, databases, APIs, and cloud deployment.`,
   url: normalizeSiteUrl(configuredSiteUrl),
   email: "mrkconcina@gmail.com",
   telephone: "+639694451271",
@@ -53,7 +57,7 @@ export const siteConfig = {
     "Vercel deployment",
     "GitHub Actions",
     "cloud deployment",
-    "Camarines Sur developer",
+    `${city} developer`,
     "Partido State University graduate",
   ],
   socialLinks: {
