@@ -9,7 +9,7 @@ import styles from "./GitHubActivity.module.css";
 
 gsap.registerPlugin(useGSAP);
 
-const stages = ["None", "1–4", "5–9", "10–19", "20+"];
+const stages = ["0", "1–4", "5–9", "10–19", "20+"];
 const stage = (count: number) => count >= 20 ? 4 : count >= 10 ? 3 : count >= 5 ? 2 : count ? 1 : 0;
 const describe = (count: number) => count === 1 ? "1 contribution" : `${count} contributions`;
 
@@ -132,7 +132,7 @@ export default function ContributionGarden({ days, peak, lightning }: { days: Da
   return (
     <div className={styles.calendar}>
       <p id="garden-help" className="count-accessible">
-        Each plant represents one day. Use up and down for one day, left and right for one week, or choose a date below.
+        Each square represents one day. Use up and down for one day, left and right for one week, or choose a date below.
       </p>
       <Calendar days={days} lightning={lightning} chosen={chosen} setPreview={setPreview} setSelected={setSelected} />
       <div className={styles.details}>
@@ -152,11 +152,9 @@ export default function ContributionGarden({ days, peak, lightning }: { days: Da
           )}
         </div>
         <div className={styles.legend} aria-label="Contributions per day">
-          Less
           {stages.map((label, index) => (
-            <i key={label} className={styles.plot} data-level={index} title={`${label} contributions`} />
+            <span key={label}><i aria-hidden="true" className={styles.plot} data-level={index} />{label}</span>
           ))}
-          More
         </div>
       </div>
     </div>

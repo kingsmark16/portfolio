@@ -26,7 +26,7 @@ Project readability update: gallery now uses two wide desktop columns and one co
 
 ## GitHub Garden
 
-The GitHub section follows Projects. A pixel art greenhouse in `public/github-garden.webp` sits beside the summary on desktop and above it on smaller screens. Each day in the calendar shows bare ground for zero contributions, a sprout for 1–4, leaves for 5–9, a gold flower for 10–19, or a pink flower for 20 or more. The calendar wraps at 27 weeks per row on tablets and 18 on phones. Visitors can choose a date by tapping, using the arrow keys or entering the date directly.
+The GitHub section follows Projects. A pixel art rooftop garden in `public/github-rooftop.webp` sits beside the summary on desktop and above it on smaller screens. The contribution heatmap uses dark teal for inactive days and progressively brighter greens for 1?4, 5?9, 10?19 and 20+ contributions. The calendar wraps at 27 weeks per row on tablets and 18 on phones. Visitors can choose a date by tapping, using the arrow keys or entering the date directly.
 
 The past year and calendar year views calculate contributions, active days, the longest streak and the busiest day within the displayed dates. The chart groups those contributions by month or weekday. Repository data covers the full account. Stars and language percentages cover original public repositories. Each percentage uses the total bytes GitHub reports for that language divided by all reported language bytes. See `app/components/GitHubActivity.module.css` for the responsive layout.
 
@@ -36,7 +36,7 @@ A mint lightning trail moves across the weeks while the calendar is visible. The
 
 Experience uses a spacious two-column grid with larger icons and text. The footer has larger branding, tagline, copyright, and a back-to-top link. These layouts stack on smaller screens.
 
-Contact pairs a “Say hello.” invitation with a pixel art sunset in `public/contact-sunset.webp`. The email link, copy button, phone number, and social profiles sit beside the scene on desktop and above it at 900px and below. The location shows the local time in Pasig City. Without JavaScript, the clock shows UTC+8 and the native contact links remain available. The section styles live in `app/components/ContactSection.module.css`.
+Contact pairs a “Say hello.” invitation with a pixel art city skyline in `public/contact-city.webp`. The email link, copy button, phone number, and social profiles sit beside the scene on desktop and above it at 900px and below. The location shows the local time in Pasig City. Without JavaScript, the clock shows UTC+8 and the native contact links remain available. The section styles live in `app/components/ContactSection.module.css`.
 
 GSAP motion is mounted by `app/layout.tsx` through `PortfolioMotion`. The first visit plays a labeled hero timeline, section cards reveal on scroll, milestone cards sequence their icon and text, decorative orbs use scroll parallax, and a fixed mint bar tracks reading progress. At 900px and below, travel distances decrease. Reduced motion and print skip the animation setup. Content stays visible without JavaScript. Scoped matchMedia cleanup owns only this component's animations; font, image, and content size changes refresh scroll positions.
 

@@ -44,7 +44,7 @@ export default function ContactSection() {
         </div>
       </div>
       <div className={styles.scene}>
-        <Image src="/contact-sunset.webp" alt="" width={1672} height={941} />
+        <Image src="/contact-city.webp" alt="" width={1672} height={941} />
         <ArcadeSprite variant="confession" />
         <p className={styles.location}>
           <MapPin aria-hidden="true" /> {siteConfig.location}

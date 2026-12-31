@@ -179,7 +179,7 @@ export default function GitHubActivity() {
         </div>
         <div className={styles.garden} data-github-reveal>
           <div className={styles.summary}>
-            <Image className={styles.art} src="/github-garden.webp" alt="" width={2022} height={778} />
+            <Image className={styles.art} src="/github-rooftop.webp" alt="" width={2022} height={778} />
             <button
               type="button"
               className={styles.lightning}

@@ -74,7 +74,7 @@
   width: 58%;
   height: 100%;
   object-fit: cover;
-  object-position: 77% 42%;
+  object-position: 77% 64%;
   mask-image: linear-gradient(to right, transparent, black 48%), linear-gradient(black 76%, transparent);
   mask-composite: intersect;
 }
@@ -121,19 +121,27 @@
   color: var(--mint);
   pointer-events: none;
 }
-.stats { margin: clamp(22px, 2.3vw, 38px) 0 0; }
+.stats {
+  margin: 22px 0 0;
+  gap: clamp(6px, .8vw, 14px);
+}
+.stats > div {
+  --accent: var(--mint);
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, #0a1c1a), #0a1c1af2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.stats > div:nth-child(2) { --accent: #84cbff; }
+.stats > div:last-child { --accent: var(--gold); }
 .stats > div {
   display: flex;
   flex-direction: column-reverse;
   gap: 7px;
-  padding-inline: clamp(20px, 2.4vw, 40px);
-  border-left: 1px solid var(--edge);
+  padding: 14px clamp(12px, 1.35vw, 24px);
+  color: var(--accent);
 }
-.stats > div:first-child { padding-left: 0; border: 0; color: var(--mint); }
 .stats dt { gap: 8px; color: var(--muted); font-weight: 500; font-size: clamp(14px, 1.1vw, 17px); }
-.stats dt svg { width: 1.2em; height: 1.2em; color: var(--mint); stroke-width: 2; }
-.stats > div:nth-child(2) svg { color: #84cbff; }
-.stats > div:last-child svg { color: var(--gold); }
+.stats dt svg { width: 1.2em; height: 1.2em; color: var(--accent); stroke-width: 2; }
 .stats dd { margin: 0; font-weight: 750; font-size: clamp(40px, 3.5vw, 60px); line-height: 1.05; letter-spacing: -.04em; }
 .stats small { font-size: .45em; font-weight: 600; letter-spacing: 0; }
 
@@ -141,7 +149,9 @@
   --cell-gap: clamp(3px, .28vw, 5px);
   --axis: 42px;
   --month: 24px;
-  padding: 0 var(--inset) 20px;
+  padding: 18px var(--inset) 20px;
+  border-top: 1px solid var(--edge);
+  background: linear-gradient(#061613, var(--soil));
 }
 .weeks {
   display: grid;
@@ -174,20 +184,15 @@
   min-width: 0;
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 20%;
-  background: #17332e;
-  box-shadow: inset 0 1px #ffffff08, inset 0 -2px #0002;
+  border-radius: clamp(2px, .24vw, 4px);
+  background: #16312d;
+  box-shadow: inset 0 0 0 1px #ffffff08;
 }
-.section .plot:not([data-level="0"]) {
-  background-image: url("/garden-growth.svg");
-  background-size: 400% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-}
-.section [data-level="1"] { background-color: #10573d; }
-.section [data-level="2"] { background-color: #0b8456; background-position: 33.333% center; }
-.section [data-level="3"] { background-color: #1a8655; background-position: 66.667% center; }
-.section [data-level="4"] { background-color: #167a58; background-position: right center; }
+.section .plot[data-level="1"] { background: #14684f; }
+.section .plot[data-level="2"] { background: #16a878; }
+.section .plot[data-level="3"] { background: #40dfa3; }
+.section .plot[data-level="4"] { background: #baffbd; }
+.section button.plot:hover { position: relative; z-index: 2; }
 .section button.plot:hover, .section button.plot[aria-pressed="true"] {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
@@ -220,7 +225,7 @@
     100% { opacity: 0; transform: scale(1); }
   }
 }
-.details { margin-top: 20px; }
+.details { margin-top: 18px; border-top: 1px solid var(--edge); padding-top: 14px; }
 .inspect { gap: 16px; font-size: 14px; flex-wrap: wrap; }
 .inspect input { padding: 0 12px; }
 .staticDate { display: none; }
@@ -228,10 +233,10 @@
 .section .peak { gap: 7px; min-height: 44px; color: var(--gold); font-size: 13px; font-weight: 600; }
 .peak svg, .stars svg { width: 17px; height: 17px; }
 .peak:hover { text-decoration: underline; text-underline-offset: 4px; }
-.legend { gap: 5px; font-size: 12px; color: var(--secondary); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend { gap: 14px; font-size: 12px; color: var(--secondary); }
 .legend .plot { width: 19px; }
-.legend i:first-child { margin-left: 4px; }
-.legend i:last-child { margin-right: 4px; }
+
 
 .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .panel { padding: clamp(20px, 1.8vw, 30px) var(--inset); }
@@ -313,7 +318,7 @@
 @media (max-width: 960px) {
   .weeks { grid-template-columns: repeat(27, minmax(0, 1fr)); }
   .week:nth-child(28) .axis { display: grid; }
-  .stats > div { padding-inline: 14px; }
+  .stats > div { padding-inline: 10px; }
   .stats dt { font-size: 13px; gap: 5px; }
   .stats dd { font-size: 34px; }
   .art { width: 53%; object-position: 70% center; }
@@ -331,7 +336,7 @@
   }
   .period, .stats { justify-content: center; }
   .period { margin-top: -12px; gap: 12px; }
-  .stats { margin-top: 20px; }
+  .stats { margin: 18px var(--inset) 0; }
   .stats > div { flex: 1; align-items: center; padding-inline: 4px; }
   .inspect, .details { justify-content: center; }
 }
@@ -364,8 +369,8 @@
   .bars li > span:last-child span { display: none; }
   .details { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 6px 8px; }
   .inspect { display: contents; }
-  .section .peak { justify-self: start; font-size: 12px; gap: 4px; }
-  .legend { gap: 3px; font-size: 11px; justify-self: end; }
+  .section .peak { grid-column: 1 / -1; justify-self: center; font-size: 12px; gap: 4px; }
+  .legend { grid-column: 1 / -1; justify-content: space-between; font-size: 12px; gap: 4px; padding-bottom: 8px; }
   .legend .plot { width: 15px; }
   .inspect strong { justify-self: end; }
   .inspect input { width: 100%; min-width: 0; }

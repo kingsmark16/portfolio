@@ -149,7 +149,7 @@
 }
 .profiles a:hover, .profiles a:hover svg { color: var(--mint); }
 
-/* The scene flows below the links until the text and sunset fit side by side. */
+/* The scene flows below the links until the text and skyline fit side by side. */
 .scene {
   position: relative;
   z-index: -1;
