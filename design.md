@@ -28,7 +28,7 @@ Project readability update: gallery now uses two wide desktop columns and one co
 
 The GitHub section follows Projects. A pixel art greenhouse in `public/github-garden.webp` sits beside the summary on desktop and above it on smaller screens. Each day in the calendar shows bare ground for zero contributions, a sprout for 1–4, leaves for 5–9, a gold flower for 10–19, or a pink flower for 20 or more. The calendar wraps at 27 weeks per row on tablets and 18 on phones. Visitors can choose a date by tapping, using the arrow keys or entering the date directly.
 
-The past year and calendar year views calculate contributions, active days, the longest streak and the busiest day within the displayed dates. The chart groups those contributions by month or weekday. Repository data covers the full account. The total includes public forks, while stars and primary language counts cover original public repositories only. See `app/components/GitHubActivity.module.css` for the responsive layout.
+The past year and calendar year views calculate contributions, active days, the longest streak and the busiest day within the displayed dates. The chart groups those contributions by month or weekday. Repository data covers the full account. Stars and language percentages cover original public repositories. Each percentage uses the total bytes GitHub reports for that language divided by all reported language bytes. See `app/components/GitHubActivity.module.css` for the responsive layout.
 
 A mint lightning trail moves across the weeks while the calendar is visible. The bolt button on the greenhouse turns it on or off across year changes. Reduced motion and print views keep the calendar still.
 

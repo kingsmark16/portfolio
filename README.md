@@ -35,7 +35,7 @@ The production build writes the static site to `out/`. Push the verified commit 
 
 ## GitHub data
 
-The static export includes a dated copy of the public activity in `app/github-snapshot.json`. The browser refreshes the [contribution history](https://github.com/grubersjoe/github-contributions-api) and public repositories from GitHub independently. If either request fails, its saved data stays visible with a date and a retry button. No credentials are required.
+The static export includes a dated copy of the public activity in `app/github-snapshot.json`. The browser refreshes the [contribution history](https://github.com/grubersjoe/github-contributions-api) and public repositories from GitHub independently. If either request fails, its saved data stays visible with a date and a retry button. Language percentages include every language GitHub reports across original public repositories, weighted by bytes. The browser reuses saved language totals for repositories with unchanged push dates. No credentials are required.
 
 Run `node scripts/refresh-github.mjs` with Node 22.18 or newer to update the saved copy before a release or after changing the GitHub profile in `app/site-config.ts`. The script updates the file only after both requests succeed.
 

@@ -38,12 +38,13 @@ export async function loadHistory(login: string, signal: AbortSignal): Promise<H
   return { start, counts };
 }
 
-export async function loadRepositories(login: string, signal: AbortSignal) {
+type Cache = Record<number, { pushed: string; sizes: Record<string, number> }>;
+
+export async function loadRepositories(login: string, signal: AbortSignal, saved: Cache = {}) {
   const languages = new Map<string, number>();
   const ids = new Set<number>();
-  let originals = 0;
+  const pending: { id: number; pushed: string; name: string }[] = [];
   let stars = 0;
-
   for (let page = 1; ; page++) {
     const repos = await request(
       `https://api.github.com/users/${login}/repos?type=owner&per_page=100&sort=full_name&page=${page}`, signal,
@@ -52,21 +53,45 @@ export async function loadRepositories(login: string, signal: AbortSignal) {
     for (const repo of repos) {
       if (repo.private !== false || !Number.isSafeInteger(repo.id) || ids.has(repo.id) ||
           typeof repo.fork !== "boolean" || !Number.isSafeInteger(repo.stargazers_count) ||
-          (repo.language !== null && typeof repo.language !== "string")) {
-        throw new Error("Invalid repository data");
-      }
+          typeof repo.name !== "string") throw new Error("Invalid repository data");
       ids.add(repo.id);
       if (repo.fork) continue;
-      originals++;
       stars += repo.stargazers_count;
-      if (repo.language) languages.set(repo.language, (languages.get(repo.language) ?? 0) + 1);
+      pending.push({ id: repo.id, pushed: repo.pushed_at, name: repo.name });
     }
     if (repos.length < 100) break;
   }
+
+  const key = "github-languages-v1-" + login;
+  let cache: Cache = {};
+  if (typeof window !== "undefined") {
+    try { cache = JSON.parse(localStorage.getItem(key) ?? "{}") ?? {}; }
+    catch { /* Storage may be disabled. */ }
+  }
+  const next: Cache = {};
+  // Limit concurrent requests and reuse unchanged repositories on subsequent visits.
+  async function collect() {
+    for (let repo = pending.pop(); repo; repo = pending.pop()) {
+      const cached = cache[repo.id] ?? saved[repo.id];
+      const sizes = cached && cached.pushed === repo.pushed ? cached.sizes :
+        await request(`https://api.github.com/repos/${login}/${encodeURIComponent(repo.name)}/languages`, signal);
+      if (!sizes || typeof sizes !== "object" || Array.isArray(sizes)) throw new Error("Missing languages");
+      for (const [name, bytes] of Object.entries(sizes)) {
+        if (typeof bytes !== "number" || !Number.isSafeInteger(bytes) || bytes < 0) throw new Error("Invalid language size");
+        if (bytes) languages.set(name, (languages.get(name) ?? 0) + bytes);
+      }
+      next[repo.id] = { pushed: repo.pushed, sizes };
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, collect));
+  if (typeof window !== "undefined") {
+    try { localStorage.setItem(key, JSON.stringify(next)); }
+    catch { /* The chart also works without persistent storage. */ }
+  }
   return {
-    total: ids.size, originals, stars,
+    stars, cache: next,
     languages: [...languages].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
-      .map(([name, count]) => ({ name, count })),
+      .map(([name, bytes]) => ({ name, bytes })),
   };
 }
 

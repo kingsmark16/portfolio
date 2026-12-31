@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowUpRight, BookOpen, CalendarDays, ChartColumn, ChevronDown,
+  ArrowUpRight, CodeXml, CalendarDays, ChartColumn, ChevronDown,
   Flame, GitCommitHorizontal, RefreshCw, Star, Zap, ZapOff,
 } from "lucide-react";
 import { activityFor, formatDate, historyEnd, loadHistory, loadRepositories } from "../github";
@@ -96,44 +96,49 @@ function Rhythm({ activity }: { activity: ReturnType<typeof activityFor> }) {
   );
 }
 
-const colors = ["#5faeff", "#ffdc71", "#fa9563", "#ff8295", "#b898ff", "#55e8b5", "#e4b595"];
+const colors = ["#5faeff", "#ffdc71", "#fa9563", "#ff8295", "#b898ff", "#55e8b5", "#e4b595",
+  "#ed95ed", "#7adce9", "#b7dc75", "#8794ff", "#e49baf", "#bdc7ce", "#dba455", "#61b398"];
 
-function Repositories() {
-  const source = useGitHubData(loadRepositories, snapshot.repositories);
-  const { total, originals, stars, languages } = source.data;
-  const classified = languages.reduce((sum, item) => sum + item.count, 0);
+function loadLanguages(user: string, signal: AbortSignal) {
+  return loadRepositories(user, signal, snapshot.repositories.cache);
+}
+
+function Languages() {
+  const source = useGitHubData(loadLanguages, snapshot.repositories);
+  const { stars, languages } = source.data;
+  const total = languages.reduce((sum, item) => sum + item.bytes, 0);
   return (
     <article className={styles.panel}>
       <div className={styles.panelHead}>
         <h3>
           <a href={`${profile}?tab=repositories`} target="_blank" rel="noreferrer">
-            <BookOpen aria-hidden="true" />{total} public {total === 1 ? "repository" : "repositories"}
+            <CodeXml aria-hidden="true" />Language usage
             <ArrowUpRight aria-hidden="true" />
           </a>
         </h3>
         <span className={styles.stars}><Star aria-hidden="true" />{stars} {stars === 1 ? "star" : "stars"}</span>
       </div>
       <p className={styles.note}>
-        {classified ? `Primary language in ${classified} of ${originals} original repositories` : "No primary language reported."}
+        {total ? "Share of code by bytes across original public repositories" : "No language data reported."}
       </p>
-      {classified > 0 && (
+      {total > 0 && (
         <>
           <div className={styles.ribbon} aria-hidden="true">
-            {languages.map(({ name, count }, index) => (
-              <i key={name} style={{ flex: count, background: colors[index % colors.length] }} />
+            {languages.map(({ name, bytes }, index) => (
+              <i key={name} style={{ flex: bytes, background: colors[index % colors.length] }} />
             ))}
           </div>
-          <ul className={styles.languages} aria-label="Original repositories by primary language">
-            {languages.map(({ name, count }, index) => (
+          <ul className={styles.languages} aria-label="Language percentages by code size">
+            {languages.map(({ name, bytes }, index) => (
               <li key={name}>
                 <i style={{ background: colors[index % colors.length] }} />
-                {name} <strong>{count}</strong>
+                {name} <strong>{(bytes / total * 100).toFixed(2)}%</strong>
               </li>
             ))}
           </ul>
         </>
       )}
-      <SourceStatus label="Repositories" {...source} />
+      <SourceStatus label="Languages" {...source} />
     </article>
   );
 }
@@ -209,11 +214,11 @@ export default function GitHubActivity() {
         </div>
         <div className={styles.insights} data-github-reveal>
           <Rhythm activity={activity} />
-          <Repositories />
+          <Languages />
         </div>
         <p className={styles.source}>
           <a href="https://github.com/grubersjoe/github-contributions-api" target="_blank" rel="noreferrer">Contribution history</a>
-          {" "}follows GitHub profile visibility. Repository and star counts are independent of the selected period. Stars exclude forks.
+          {" "}follows GitHub profile visibility. Language usage and stars exclude forks and are independent of the selected period.
         </p>
       </div>
     </section>

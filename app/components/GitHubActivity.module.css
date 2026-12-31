@@ -284,7 +284,7 @@
 }
 .bars [data-peak="true"] i { background: linear-gradient(#ffdb8c, #e99440); }
 .bars [data-peak="true"], .bars [data-peak="true"] div { color: var(--gold); font-weight: 700; }
-.ribbon { display: flex; gap: 3px; height: 15px; border-radius: 5px; overflow: hidden; margin: 24px 0 20px; }
+.ribbon { display: flex; gap: 0; height: 15px; border-radius: 5px; overflow: hidden; margin: 24px 0 20px; }
 .languages { flex-wrap: wrap; gap: 14px 24px; font-size: clamp(13px, 1vw, 16px); }
 .languages li { gap: 8px; }
 .languages i { width: 10px; height: 10px; border-radius: 3px; }
